@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Previaje a Villa Gesell · Inscripción</title>
+<meta name="description" content="Inscribite al previaje a Villa Gesell: 2 días de playa, fiestas y actividades con Grupo Flecha.">
+<meta property="og:title" content="Previaje a Villa Gesell 🌊">
+<meta property="og:description" content="Inscripción online: completá tus datos y listo.">
+<meta property="og:image" content="poster.jpg">
+<meta name="theme-color" content="#0b1d3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1d3a; --navy2:#122b55; --sea:#1fb6c9; --sun:#ffb627; --coral:#ff5d73;
+  --sand:#fff6e8; --ink:#0f172a; --muted:#64748b; --card:#ffffff; --line:#e6e9f0;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--sand);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s;padding:14px 0}
+nav.solid{background:rgba(11,29,58,.92);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:Anton,sans-serif;color:#fff;font-size:22px;letter-spacing:.5px;text-decoration:none}
+.logo span{color:var(--sun)}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.12);padding:5px;border-radius:999px}
+.tab{border:0;background:transparent;color:#fff;font:600 14px Inter;padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tab.on{background:#fff;color:var(--navy)}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--navy)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,29,58,.35) 0%,rgba(11,29,58,.15) 35%,rgba(11,29,58,.92) 88%)}
+.hero.playing::after{opacity:.25;transition:.4s}
+.hero .wrap{position:relative;z-index:2;padding-bottom:70px;width:100%}
+.hero.playing .wrap{opacity:0;pointer-events:none;transition:.3s}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px;backdrop-filter:blur(6px)}
+h1{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(54px,12vw,128px);line-height:.92;letter-spacing:.5px;margin:18px 0 14px;text-transform:uppercase}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--sun),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(17px,2.4vw,21px);max-width:560px;opacity:.95}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:700 16px Inter;padding:16px 26px;border-radius:999px;text-decoration:none;transition:transform .15s, box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-sun{background:linear-gradient(90deg,var(--sun),var(--coral));color:#fff;box-shadow:0 10px 30px rgba(255,93,115,.4)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn[disabled]{opacity:.6;cursor:wait}
+.closevid{position:absolute;z-index:3;top:84px;right:20px;display:none}
+.hero.playing .closevid{display:inline-flex}
+
+/* SECTIONS */
+section{padding:80px 0}
+.kicker{color:var(--coral);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(36px,6vw,56px);line-height:1;margin:8px 0 14px;color:var(--navy);text-transform:uppercase}
+.sub{color:var(--muted);font-size:17px;max-width:620px}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:-50px;position:relative;z-index:5}
+.fact{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:0 14px 40px rgba(11,29,58,.12)}
+.fact .ico{font-size:28px}
+.fact b{display:block;font-size:22px;color:var(--navy);margin:6px 0 2px}
+.fact small{color:var(--muted);font-size:14px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:34px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;gap:14px;align-items:flex-start}
+.item .e{font-size:26px;flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--sand)}
+.item h3{font-size:16px;color:var(--navy)}
+.item p{font-size:14px;color:var(--muted)}
+
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px}
+.chip:nth-child(3n+2){background:var(--sea)}
+.chip:nth-child(3n){background:var(--coral)}
+
+.dark{background:var(--navy);color:#fff}
+.dark h2{color:#fff}
+.dark .sub{color:#b9c6df}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:30px}
+.step{background:var(--navy2);border-radius:var(--r);padding:22px;border:1px solid rgba(255,255,255,.08)}
+.step .n{font-family:Anton;font-size:40px;color:var(--sun);line-height:1}
+.step h3{margin:8px 0 4px;font-size:18px}
+.step p{color:#b9c6df;font-size:14px}
+.alert{margin-top:22px;background:rgba(255,182,39,.14);border:1px solid rgba(255,182,39,.45);border-radius:16px;padding:16px 18px;color:#ffe2a8;font-size:15px}
+
+/* FORM */
+.formcard{background:var(--card);border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:0 20px 60px rgba(11,29,58,.12);margin-top:30px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+label .opt{color:var(--muted);font-weight:500}
+input,select{width:100%;font:500 16px Inter;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fbfcfe;color:var(--ink);outline:none;transition:.15s}
+input:focus,select:focus{border-color:var(--sea);background:#fff;box-shadow:0 0 0 4px rgba(31,182,201,.15)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+.seg{display:flex;gap:8px}
+.seg input{display:none}
+.seg label{flex:1;text-align:center;padding:13px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;margin:0;font-weight:600;background:#fbfcfe}
+.seg input:checked+label{border-color:var(--sea);background:rgba(31,182,201,.1);color:var(--navy)}
+.hp{position:absolute;left:-9999px}
+.formfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:24px}
+.formfoot small{color:var(--muted);max-width:520px}
+.msg{margin-top:18px;padding:16px 18px;border-radius:14px;font-weight:600;display:none}
+.msg.ok{display:block;background:#e7f8ee;color:#126b3a}
+.msg.err{display:block;background:#fdecee;color:#a1192e}
+
+/* LISTA */
+#lista{padding-top:120px;min-height:100vh;display:none}
+body.vlista #lista{display:block}
+body.vlista .landing{display:none}
+body.vlista nav{background:rgba(11,29,58,.96)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
+.stat{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
+.stat b{font-family:Anton;font-size:40px;color:var(--navy);line-height:1;display:block}
+.stat span{color:var(--muted);font-size:14px}
+.stat.big{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:0}
+.stat.big b{color:var(--sun)}.stat.big span{color:#b9c6df}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.toolbar input,.toolbar select{flex:1;min-width:180px}
+.table{background:var(--card);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:10px;padding:14px 18px;border-top:1px solid var(--line);align-items:center;font-size:15px}
+.row:first-child{border-top:0}
+.row.h{background:#f6f8fc;font-weight:700;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:1px}
+.row .num{color:var(--muted);font-weight:600}
+.row .nm{font-weight:700;color:var(--navy)}
+.badge{display:inline-block;background:rgba(31,182,201,.12);color:#0b7f8f;padding:4px 10px;border-radius:999px;font-weight:700;font-size:13px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.admin{margin-top:30px;background:var(--navy);color:#fff;border-radius:24px;padding:24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.admin h3{font-size:18px}.admin p{color:#b9c6df;font-size:14px}
+.admin form{display:flex;gap:10px;flex-wrap:wrap}
+.admin input{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;min-width:200px}
+.admin input::placeholder{color:#b9c6df}
+.demo{background:var(--sun);color:var(--navy);text-align:center;font-weight:700;font-size:13px;padding:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;display:none}
+
+footer{background:var(--navy);color:#8fa3c7;text-align:center;padding:30px 20px;font-size:14px}
+
+@media (max-width:640px){
+  .fields{grid-template-columns:1fr}
+  .row{grid-template-columns:30px 1fr auto;font-size:14px}
+  .tab{padding:8px 12px;font-size:13px}
+  .logo{font-size:18px}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+<div class="demo" id="demo">Modo prueba: falta conectar la planilla de Google (config.js). Lo que cargues queda solo en este navegador.</div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#" onclick="ver('inicio');return false">VILLA <span>GESELL</span></a>
+    <div class="tabs">
+      <button class="tab on" id="t-inicio" onclick="ver('inicio')">Inscripción</button>
+      <button class="tab" id="t-lista" onclick="ver('lista')">Quiénes van</button>
+    </div>
+  </div>
+</nav>
+
+<div class="landing">
+  <header class="hero" id="hero">
+    <video id="vid" src="video.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <button class="btn btn-ghost closevid" onclick="cerrarVideo()">✕ Cerrar video</button>
+    <div class="wrap">
+      <span class="pill">🌊 Marzo · 2 días · Grupo Flecha</span>
+      <h1>Previaje a<br><em>Villa Gesell</em></h1>
+      <p class="lead">Playa, fiestas, boliche exclusivo y la previa de Bariloche con otros colegios. Inscribite en 1 minuto.</p>
+      <div class="ctas">
+        <a class="btn btn-sun" href="#inscripcion">Quiero inscribirme →</a>
+        <button class="btn btn-ghost" onclick="verVideo()">▶ Ver video con sonido</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><div class="ico">📅</div><b>Marzo</b><small>El día exacto se confirma más cerca</small></div>
+      <div class="fact"><div class="ico">💳</div><b>3 × $107.000</b><small>Seguros: dic, ene y feb · del 1 al 30</small></div>
+      <div class="fact"><div class="ico">⏰</div><b>Jueves 17/12</b><small>Para pagar la 1ª cuota en diciembre</small></div>
+      <div class="fact"><div class="ico">✅</div><b>Opcional</b><small>Requisito: cuotas de la chequera al día</small></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker">Qué incluye</div>
+      <h2>Todo resuelto</h2>
+      <p class="sub">Dos días con todo incluido y coordinación permanente.</p>
+      <div class="grid">
+        <div class="item"><div class="e">🍽️</div><div><h3>Pensión completa</h3><p>Desayuno, almuerzo, merienda y cena, con gaseosas.</p></div></div>
+        <div class="item"><div class="e">🚌</div><div><h3>Bus 5 estrellas</h3><p>Larga distancia con Grupo Flecha.</p></div></div>
+        <div class="item"><div class="e">🧑‍💼</div><div><h3>Coordinación</h3><p>Coordinación permanente y general.</p></div></div>
+        <div class="item"><div class="e">🩺</div><div><h3>Seguro médico</h3><p>Cobertura permanente durante el viaje.</p></div></div>
+        <div class="item"><div class="e">📸</div><div><h3>Fotos y videos</h3><p>Material digital de todo el viaje.</p></div></div>
+        <div class="item"><div class="e">🛡️</div><div><h3>Seguros</h3><p>Médico, responsabilidad civil, vida y hotel.</p></div></div>
+      </div>
+      <div class="acts">
+        <span class="chip">🏖️ Fiesta en la playa</span>
+        <span class="chip">🪩 Pueblo Límite exclusivo</span>
+        <span class="chip">🎧 Show con DJ en vivo</span>
+        <span class="chip">💦 Pool Party</span>
+        <span class="chip">⛱️ Parador exclusivo</span>
+        <span class="chip">🏆 FlechaDay entre colegios</span>
+        <span class="chip">🗺️ City tour y Regionales</span>
+        <span class="chip">🏔️ Despedida previa Bariloche</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="kicker" style="color:var(--sun)">Fechas y pagos</div>
+      <h2>Cómo funciona</h2>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Inscribite acá</h3><p>Completá el formulario. Si te equivocás, cargalo de nuevo con el mismo DNI y se corrige.</p></div>
+        <div class="step"><div class="n">2</div><h3>Recibí la cuponera</h3><p>Después de la inscripción llega la cuponera de seguros.</p></div>
+        <div class="step"><div class="n">3</div><h3>Pagá en 3 cuotas</h3><p>$107.000 en diciembre, enero y febrero, con los mismos medios que la chequera.</p></div>
+      </div>
+      <div class="alert">⏰ <b>Hasta el jueves 17/12</b> si querés pagar la 1ª cuota en diciembre. <b>Hasta fin de mes</b> si arrancás a pagar en enero (mismo valor).</div>
+    </div>
+  </section>
+
+  <section id="inscripcion">
+    <div class="wrap">
+      <div class="kicker">Inscripción</div>
+      <h2>Sumate al previaje</h2>
+      <p class="sub">Un formulario por cada chico o chica que viaja.</p>
+      <form class="formcard" id="form" novalidate>
+        <div class="fields">
+          <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="given-name" required></div>
+          <div><label for="apellido">Apellido</label><input id="apellido" name="apellido" autocomplete="family-name" required></div>
+          <div><label for="dni">DNI</label><input id="dni" name="dni" inputmode="numeric" placeholder="Sin puntos" required><div class="hint">Del pasajero, solo números.</div></div>
+          <div><label for="contrato">Número de contrato</label><input id="contrato" name="contrato" inputmode="numeric" required><div class="hint">Figura en la chequera del viaje.</div></div>
+          <div><label for="colegio">Colegio</label><input id="colegio" name="colegio" required></div>
+          <div><label for="curso">Curso</label><input id="curso" name="curso" list="cursos" placeholder="Ej: 4to 1ra" required></div>
+          <div class="full"><label>¿Tiene alguna dieta especial?</label>
+            <div class="seg">
+              <input type="radio" name="tieneDieta" id="d-no" value="no" checked><label for="d-no">No</label>
+              <input type="radio" name="tieneDieta" id="d-si" value="si"><label for="d-si">Sí</label>
+            </div>
+            <input id="dieta" name="dieta" placeholder="¿Cuál? Ej: celíaco, vegetariano" style="margin-top:10px;display:none">
+          </div>
+          <div class="full"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="Ej: 11 1234-5678" required><div class="hint">Del pasajero o de un adulto responsable.</div></div>
+          <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+        <div class="formfoot">
+          <small>Los datos (DNI y WhatsApp) solo los ve la persona que organiza, para emitir los seguros. En la lista pública aparecen solo nombre, apellido y curso.</small>
+          <button class="btn btn-sun" id="enviar" type="submit">Enviar inscripción</button>
+        </div>
+        <div class="msg" id="msg"></div>
+      </form>
+      <datalist id="cursos"><option>4to 1ra</option><option>4to 2da</option><option>4to 3ra</option><option>4to 4ta</option></datalist>
+    </div>
+  </section>
+</div>
+
+<section id="lista">
+  <div class="wrap">
+    <div class="kicker">Inscriptos</div>
+    <h2>Quiénes van</h2>
+    <p class="sub">Se actualiza solo con cada inscripción.</p>
+    <div class="stats" id="stats"></div>
+    <div class="toolbar">
+      <input id="buscar" placeholder="🔎 Buscar por nombre o apellido">
+      <select id="fcurso"><option value="">Todos los cursos</option></select>
+    </div>
+    <div class="table" id="tabla"><div class="empty">Cargando…</div></div>
+
+    <div class="admin">
+      <div><h3>📊 Descargar Excel completo</h3><p>Con todos los datos, para mandar a la organizadora. Solo con clave.</p></div>
+      <form id="fexcel">
+        <input type="password" id="clave" placeholder="Clave de organizador" autocomplete="current-password">
+        <button class="btn btn-sun" id="bexcel" type="submit">Descargar .xlsx</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>Previaje a Villa Gesell · Grupo Flecha · Hecho con 💙 para las familias</footer>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+<script>
+const API = (window.APPS_SCRIPT_URL || '').trim();
+const DEMO = !API;
+const COLS = ['NOMBRE','APELLIDO','DNI','COLEGIO','CURSO','NUMERO DE CONTRATO','¿Tiene alguna dieta especial?','Whatssap','FECHA DE CARGA'];
+if (DEMO) document.getElementById('demo').style.display = 'block';
+const $ = id => document.getElementById(id);
+let datos = [];
+
+/* Navegación */
+window.addEventListener('scroll', () => $('nav').classList.toggle('solid', scrollY > 40));
+function ver(v){
+  document.body.classList.toggle('vlista', v === 'lista');
+  $('t-inicio').classList.toggle('on', v !== 'lista');
+  $('t-lista').classList.toggle('on', v === 'lista');
+  history.replaceState(null, '', v === 'lista' ? '#lista' : location.pathname);
+  scrollTo(0,0);
+  if (v === 'lista') cargarLista(); else $('vid').play().catch(()=>{});
+}
+if (location.hash === '#lista') ver('lista');
+
+/* Video */
+function verVideo(){ const v=$('vid'); v.loop=false; v.muted=false; v.controls=true; v.currentTime=0; v.play(); $('hero').classList.add('playing'); }
+function cerrarVideo(){ const v=$('vid'); v.muted=true; v.controls=false; v.loop=true; v.play(); $('hero').classList.remove('playing'); }
+$('vid').addEventListener('ended', cerrarVideo);
+
+/* Formulario */
+document.querySelectorAll('input[name=tieneDieta]').forEach(r => r.addEventListener('change', () => {
+  const si = $('d-si').checked; $('dieta').style.display = si ? 'block' : 'none'; if (si) $('dieta').focus();
+}));
+const titulo = s => s.trim().replace(/\s+/g,' ').toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+function normCurso(s){
+  s = s.trim().toLowerCase().replace(/[°º.]/g,'').replace(/\s+/g,' ');
+  const m = s.match(/^(\d)\s*(?:to|ro|do|er|er año|año)?\s*(?:año)?\s*(\d)\s*(?:ra|da|ta|era|a)?$/);
+  if (!m) return titulo(s);
+  const ord = n => ({1:'ro',2:'do',3:'ro',4:'to',5:'to',6:'to',7:'mo'})[n] || '';
+  const div = n => ({1:'ra',2:'da',3:'ra'})[n] || 'ta';
+  return `${m[1]}${ord(m[1])} ${m[2]}${div(m[2])}`;
+}
+function msg(t, ok){ const m=$('msg'); m.className='msg '+(ok?'ok':'err'); m.innerHTML=t; m.scrollIntoView({behavior:'smooth',block:'center'}); }
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  const d = {
+    nombre: titulo(f.nombre.value), apellido: titulo(f.apellido.value),
+    dni: f.dni.value.replace(/\D/g,''), contrato: f.contrato.value.replace(/\D/g,''),
+    colegio: titulo(f.colegio.value), curso: normCurso(f.curso.value),
+    dieta: $('d-si').checked ? (f.dieta.value.trim() || 'Sí') : 'No',
+    whatsapp: f.whatsapp.value.replace(/[^\d+]/g,''), web: f.web.value
+  };
+  const falta = [];
+  if (!d.nombre) falta.push('nombre'); if (!d.apellido) falta.push('apellido');
+  if (d.dni.length < 7 || d.dni.length > 9) falta.push('DNI válido');
+  if (!d.contrato) falta.push('número de contrato'); if (!d.colegio) falta.push('colegio');
+  if (!d.curso) falta.push('curso'); if (d.whatsapp.replace(/\D/g,'').length < 8) falta.push('WhatsApp');
+  if (falta.length) return msg('Falta completar: ' + falta.join(', ') + '.', false);
+
+  const b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
+  try {
+    let r;
+    if (DEMO) {
+      const L = JSON.parse(localStorage.getItem('demo') || '[]');
+      const i = L.findIndex(x => x.dni === d.dni); d.fecha = new Date().toISOString();
+      if (i >= 0) L[i] = d; else L.push(d);
+      localStorage.setItem('demo', JSON.stringify(L)); r = {ok:true, actualizado:i>=0};
+    } else {
+      r = await (await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(d)})).json();
+    }
+    if (!r.ok) throw new Error(r.error || 'Error');
+    msg(`🎉 ¡Listo, ${d.nombre}! ${r.actualizado ? 'Actualizamos tu inscripción.' : 'Ya estás inscripto/a en el previaje.'} <a href="#" onclick="ver('lista');return false">Ver quiénes van →</a>`, true);
+    localStorage.setItem('ultColegio', d.colegio);
+    f.reset(); $('dieta').style.display='none'; f.colegio.value = d.colegio;
+  } catch (err) {
+    msg('No se pudo enviar (' + err.message + '). Probá de nuevo en un rato.', false);
+  } finally { b.disabled = false; b.textContent = 'Enviar inscripción'; }
+});
+if (localStorage.getItem('ultColegio')) $('colegio').value = localStorage.getItem('ultColegio');
+
+/* Lista */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+async function cargarLista(){
+  try {
+    if (DEMO) datos = JSON.parse(localStorage.getItem('demo') || '[]');
+    else { const r = await (await fetch(API + '?accion=lista&t=' + Date.now())).json(); datos = r.lista || []; }
+  } catch(e){ $('tabla').innerHTML = '<div class="empty">No se pudo cargar la lista. Probá de nuevo.</div>'; return; }
+  const cursos = [...new Set(datos.map(x => x.curso).filter(Boolean))].sort();
+  const sel = $('fcurso'), act = sel.value;
+  sel.innerHTML = '<option value="">Todos los cursos</option>' + cursos.map(c => `<option${c===act?' selected':''}>${esc(c)}</option>`).join('');
+  $('stats').innerHTML = `<div class="stat big"><b>${datos.length}</b><span>Inscriptos en total</span></div>` +
+    cursos.map(c => `<div class="stat"><b>${datos.filter(x=>x.curso===c).length}</b><span>${esc(c)}</span></div>`).join('');
+  pintar();
+}
+function pintar(){
+  const q = $('buscar').value.trim().toLowerCase(), c = $('fcurso').value;
+  const L = datos.filter(x => (!c || x.curso === c) && (!q || (x.nombre+' '+x.apellido).toLowerCase().includes(q)))
+    .sort((a,b) => (a.curso||'').localeCompare(b.curso||'') || a.apellido.localeCompare(b.apellido));
+  $('tabla').innerHTML = !L.length ? '<div class="empty">' + (datos.length ? 'No hay resultados.' : 'Todavía no hay inscriptos. ¡Sé el primero! 🙌') + '</div>' :
+    '<div class="row h"><span>#</span><span>Nombre y apellido</span><span>Curso</span></div>' +
+    L.map((x,i) => `<div class="row"><span class="num">${i+1}</span><span class="nm">${esc(x.apellido)}, ${esc(x.nombre)}</span><span><span class="badge">${esc(x.curso)}</span></span></div>`).join('');
+}
+$('buscar').addEventListener('input', pintar);
+$('fcurso').addEventListener('change', pintar);
+setInterval(() => { if (document.body.classList.contains('vlista') && !document.hidden) cargarLista(); }, 30000);
+
+/* Excel */
+$('fexcel').addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = $('bexcel'); b.disabled = true; b.textContent = 'Generando…';
+  try {
+    let filas;
+    if (DEMO) filas = JSON.parse(localStorage.getItem('demo') || '[]').map(d => [d.nombre,d.apellido,d.dni,d.colegio,d.curso,d.contrato,d.dieta,d.whatsapp,d.fecha]);
+    else {
+      const r = await (await fetch(API + '?accion=excel&clave=' + encodeURIComponent($('clave').value) + '&t=' + Date.now())).json();
+      if (!r.ok) throw new Error(r.error || 'Error'); filas = r.filas;
+    }
+    filas = filas.map(f => f.map((v,i) => {
+      if (i === 2 || i === 5 || i === 7) return v === '' ? '' : Number(String(v).replace(/\D/g,'')) || v;
+      if (i === 8 && v) { const t = new Date(v); return isNaN(t) ? v : t.toLocaleString('es-AR'); }
+      return v;
+    })).sort((a,b) => String(a[4]).localeCompare(String(b[4])) || String(a[1]).localeCompare(String(b[1])));
+    const ws = XLSX.utils.aoa_to_sheet([COLS, ...filas]);
+    ws['!cols'] = [16,16,12,26,10,20,30,16,20].map(w => ({wch:w}));
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Hoja1');
+    XLSX.writeFile(wb, 'PLANILLA_VILLA_GESELL_PARA_EMITIR_SEGUROS.xlsx');
+  } catch (err) { alert('No se pudo descargar: ' + err.message); }
+  finally { b.disabled = false; b.textContent = 'Descargar .xlsx'; }
+});
+</script>
+</body>
+</html>

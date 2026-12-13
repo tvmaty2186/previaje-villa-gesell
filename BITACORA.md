@@ -1,0 +1,28 @@
+# Bitácora — Previaje Villa Gesell
+
+Landing de inscripción al previaje a Villa Gesell (Grupo Flecha, marzo 2027).
+
+## Dónde está cada cosa
+| Pieza | Servicio | Dónde se configura |
+|---|---|---|
+| Página web (hosting) | GitHub Pages, repo `tvmaty2186/previaje-villa-gesell`, rama `main`, carpeta raíz | GitHub → Settings → Pages |
+| Base de datos | Google Sheet "Previaje Villa Gesell - Inscripciones" en el Drive de tvmaty2186 (la crea el script sola) | Drive |
+| Servidor / API | Google Apps Script (proyecto suelto, código en `apps-script/Code.gs`), implementado como Aplicación web | script.google.com |
+| Conexión página ↔ API | `config.js` → `APPS_SCRIPT_URL` (URL que termina en `/exec`) | este repo |
+| Clave de organizador | Constante `CLAVE` en `Code.gs` (cambiala en el editor de Apps Script; el valor del repo es solo de ejemplo) | editor de Apps Script |
+
+## Archivos
+- `index.html`: toda la página (HTML + CSS + JS). Pestañas "Inscripción" y "Quiénes van".
+- `video.mp4` / `poster.jpg`: video promocional (WhatsApp, 640×352, 1:46) y su portada.
+- `apps-script/Code.gs`: backend. `doPost` da de alta o actualiza por DNI; `doGet?accion=lista` devuelve nombre, apellido y curso; `doGet?accion=excel&clave=...` devuelve todo.
+- Librería Excel: SheetJS 0.18.5 desde cdn.jsdelivr.net.
+
+## Decisiones
+- Lista pública: solo nombre, apellido y curso (pedido de Matías). DNI y WhatsApp solo en el Excel con clave.
+- Excel con las mismas columnas que la planilla original de Flecha + CURSO y FECHA DE CARGA.
+- Si se carga dos veces el mismo DNI, se pisa la fila (sirve para corregir).
+- Sin `APPS_SCRIPT_URL` la página anda en "modo prueba" (localStorage).
+- Campo oculto `web` como trampa anti-bots.
+
+## Historial
+- 2026-12-13: versión inicial.
