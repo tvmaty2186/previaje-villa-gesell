@@ -18,7 +18,7 @@ Landing de inscripción al previaje a Villa Gesell (Grupo Flecha, marzo 2027).
 - Librería Excel: SheetJS 0.18.5 desde cdn.jsdelivr.net.
 
 ## Decisiones
-- Lista pública: solo nombre, apellido y curso (pedido de Matías). DNI y WhatsApp solo en el Excel con clave.
+- Lista pública: nombre, apellido, curso y especialidad (pedido de Matías). DNI y WhatsApp solo en el Excel con clave.
 - Excel con las mismas columnas que la planilla original de Flecha + CURSO y FECHA DE CARGA.
 - Si se carga dos veces el mismo DNI, se pisa la fila (sirve para corregir).
 - Sin `APPS_SCRIPT_URL` la página anda en "modo prueba" (localStorage).
@@ -26,4 +26,5 @@ Landing de inscripción al previaje a Villa Gesell (Grupo Flecha, marzo 2027).
 
 ## Historial
 - 2026-12-13: versión inicial.
+- 2026-12-14: agregada ESPECIALIDAD (Electrónica, Electromecánica, Química) y CURSO como selector 4to 1ra a 4to 10ma. Lista pública: nombre, apellido, curso y especialidad. El script agrega solo la columna si la planilla es vieja.
 - 2026-12-14: conectada la Aplicación web de Apps Script (URL en config.js). Código pegado desde el celular: se sacaron los comentarios /** */ porque el editor móvil los rompía.

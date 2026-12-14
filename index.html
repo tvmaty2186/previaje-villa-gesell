@@ -99,7 +99,8 @@ input:focus,select:focus{border-color:var(--sea);background:#fff;box-shadow:0 0 
 .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
 .seg{display:flex;gap:8px}
 .seg input{display:none}
-.seg label{flex:1;text-align:center;padding:13px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;margin:0;font-weight:600;background:#fbfcfe}
+.seg{flex-wrap:wrap}
+.seg label{flex:1;min-width:120px;text-align:center;padding:13px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;margin:0;font-weight:600;background:#fbfcfe}
 .seg input:checked+label{border-color:var(--sea);background:rgba(31,182,201,.1);color:var(--navy)}
 .hp{position:absolute;left:-9999px}
 .formfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:24px}
@@ -127,6 +128,7 @@ body.vlista nav{background:rgba(11,29,58,.96)}
 .row.h{background:#f6f8fc;font-weight:700;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:1px}
 .row .num{color:var(--muted);font-weight:600}
 .row .nm{font-weight:700;color:var(--navy)}
+.row .nm small{display:block;color:var(--muted);font-weight:600;font-size:13px}
 .badge{display:inline-block;background:rgba(31,182,201,.12);color:#0b7f8f;padding:4px 10px;border-radius:999px;font-weight:700;font-size:13px}
 .empty{padding:40px;text-align:center;color:var(--muted)}
 .admin{margin-top:30px;background:var(--navy);color:#fff;border-radius:24px;padding:24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
@@ -235,7 +237,14 @@ footer{background:var(--navy);color:#8fa3c7;text-align:center;padding:30px 20px;
           <div><label for="dni">DNI</label><input id="dni" name="dni" inputmode="numeric" placeholder="Sin puntos" required><div class="hint">Del pasajero, solo números.</div></div>
           <div><label for="contrato">Número de contrato</label><input id="contrato" name="contrato" inputmode="numeric" required><div class="hint">Figura en la chequera del viaje.</div></div>
           <div><label for="colegio">Colegio</label><input id="colegio" name="colegio" required></div>
-          <div><label for="curso">Curso</label><input id="curso" name="curso" list="cursos" placeholder="Ej: 4to 1ra" required></div>
+          <div><label for="curso">Curso</label><select id="curso" name="curso" required><option value="">Elegí el curso</option><option>4to 1ra</option><option>4to 2da</option><option>4to 3ra</option><option>4to 4ta</option><option>4to 5ta</option><option>4to 6ta</option><option>4to 7ma</option><option>4to 8va</option><option>4to 9na</option><option>4to 10ma</option></select></div>
+          <div class="full"><label>Especialidad</label>
+            <div class="seg">
+              <input type="radio" name="especialidad" id="e-ele" value="Electrónica"><label for="e-ele">⚡ Electrónica</label>
+              <input type="radio" name="especialidad" id="e-em" value="Electromecánica"><label for="e-em">⚙️ Electromecánica</label>
+              <input type="radio" name="especialidad" id="e-q" value="Química"><label for="e-q">🧪 Química</label>
+            </div>
+          </div>
           <div class="full"><label>¿Tiene alguna dieta especial?</label>
             <div class="seg">
               <input type="radio" name="tieneDieta" id="d-no" value="no" checked><label for="d-no">No</label>
@@ -247,12 +256,11 @@ footer{background:var(--navy);color:#8fa3c7;text-align:center;padding:30px 20px;
           <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
         </div>
         <div class="formfoot">
-          <small>Los datos (DNI y WhatsApp) solo los ve la persona que organiza, para emitir los seguros. En la lista pública aparecen solo nombre, apellido y curso.</small>
+          <small>Los datos (DNI y WhatsApp) solo los ve la persona que organiza, para emitir los seguros. En la lista pública aparecen nombre, apellido, curso y especialidad.</small>
           <button class="btn btn-sun" id="enviar" type="submit">Enviar inscripción</button>
         </div>
         <div class="msg" id="msg"></div>
       </form>
-      <datalist id="cursos"><option>4to 1ra</option><option>4to 2da</option><option>4to 3ra</option><option>4to 4ta</option></datalist>
     </div>
   </section>
 </div>
@@ -266,6 +274,7 @@ footer{background:var(--navy);color:#8fa3c7;text-align:center;padding:30px 20px;
     <div class="toolbar">
       <input id="buscar" placeholder="🔎 Buscar por nombre o apellido">
       <select id="fcurso"><option value="">Todos los cursos</option></select>
+      <select id="fesp"><option value="">Todas las especialidades</option><option>Electrónica</option><option>Electromecánica</option><option>Química</option></select>
     </div>
     <div class="table" id="tabla"><div class="empty">Cargando…</div></div>
 
@@ -286,10 +295,13 @@ footer{background:var(--navy);color:#8fa3c7;text-align:center;padding:30px 20px;
 <script>
 const API = (window.APPS_SCRIPT_URL || '').trim();
 const DEMO = !API;
-const COLS = ['NOMBRE','APELLIDO','DNI','COLEGIO','CURSO','NUMERO DE CONTRATO','¿Tiene alguna dieta especial?','Whatssap','FECHA DE CARGA'];
+const COLS = ['NOMBRE','APELLIDO','DNI','COLEGIO','CURSO','ESPECIALIDAD','NUMERO DE CONTRATO','¿Tiene alguna dieta especial?','Whatssap','FECHA DE CARGA'];
 if (DEMO) document.getElementById('demo').style.display = 'block';
 const $ = id => document.getElementById(id);
 let datos = [];
+const ESP = ['Electrónica','Electromecánica','Química'];
+const EMO = {'Electrónica':'⚡','Electromecánica':'⚙️','Química':'🧪'};
+const ordC = c => parseInt(String(c||'').replace(/^4to\s*/,'')) || 99;
 
 /* Navegación */
 window.addEventListener('scroll', () => $('nav').classList.toggle('solid', scrollY > 40));
@@ -313,14 +325,6 @@ document.querySelectorAll('input[name=tieneDieta]').forEach(r => r.addEventListe
   const si = $('d-si').checked; $('dieta').style.display = si ? 'block' : 'none'; if (si) $('dieta').focus();
 }));
 const titulo = s => s.trim().replace(/\s+/g,' ').toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
-function normCurso(s){
-  s = s.trim().toLowerCase().replace(/[°º.]/g,'').replace(/\s+/g,' ');
-  const m = s.match(/^(\d)\s*(?:to|ro|do|er|er año|año)?\s*(?:año)?\s*(\d)\s*(?:ra|da|ta|era|a)?$/);
-  if (!m) return titulo(s);
-  const ord = n => ({1:'ro',2:'do',3:'ro',4:'to',5:'to',6:'to',7:'mo'})[n] || '';
-  const div = n => ({1:'ra',2:'da',3:'ra'})[n] || 'ta';
-  return `${m[1]}${ord(m[1])} ${m[2]}${div(m[2])}`;
-}
 function msg(t, ok){ const m=$('msg'); m.className='msg '+(ok?'ok':'err'); m.innerHTML=t; m.scrollIntoView({behavior:'smooth',block:'center'}); }
 
 $('form').addEventListener('submit', async e => {
@@ -329,7 +333,8 @@ $('form').addEventListener('submit', async e => {
   const d = {
     nombre: titulo(f.nombre.value), apellido: titulo(f.apellido.value),
     dni: f.dni.value.replace(/\D/g,''), contrato: f.contrato.value.replace(/\D/g,''),
-    colegio: titulo(f.colegio.value), curso: normCurso(f.curso.value),
+    colegio: titulo(f.colegio.value), curso: f.curso.value,
+    especialidad: (f.querySelector('input[name=especialidad]:checked') || {}).value || '',
     dieta: $('d-si').checked ? (f.dieta.value.trim() || 'Sí') : 'No',
     whatsapp: f.whatsapp.value.replace(/[^\d+]/g,''), web: f.web.value
   };
@@ -337,7 +342,7 @@ $('form').addEventListener('submit', async e => {
   if (!d.nombre) falta.push('nombre'); if (!d.apellido) falta.push('apellido');
   if (d.dni.length < 7 || d.dni.length > 9) falta.push('DNI válido');
   if (!d.contrato) falta.push('número de contrato'); if (!d.colegio) falta.push('colegio');
-  if (!d.curso) falta.push('curso'); if (d.whatsapp.replace(/\D/g,'').length < 8) falta.push('WhatsApp');
+  if (!d.curso) falta.push('curso'); if (!d.especialidad) falta.push('especialidad'); if (d.whatsapp.replace(/\D/g,'').length < 8) falta.push('WhatsApp');
   if (falta.length) return msg('Falta completar: ' + falta.join(', ') + '.', false);
 
   const b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
@@ -368,23 +373,24 @@ async function cargarLista(){
     if (DEMO) datos = JSON.parse(localStorage.getItem('demo') || '[]');
     else { const r = await (await fetch(API + '?accion=lista&t=' + Date.now())).json(); datos = r.lista || []; }
   } catch(e){ $('tabla').innerHTML = '<div class="empty">No se pudo cargar la lista. Probá de nuevo.</div>'; return; }
-  const cursos = [...new Set(datos.map(x => x.curso).filter(Boolean))].sort();
+  const cursos = [...new Set(datos.map(x => x.curso).filter(Boolean))].sort((a,b) => ordC(a) - ordC(b));
   const sel = $('fcurso'), act = sel.value;
   sel.innerHTML = '<option value="">Todos los cursos</option>' + cursos.map(c => `<option${c===act?' selected':''}>${esc(c)}</option>`).join('');
   $('stats').innerHTML = `<div class="stat big"><b>${datos.length}</b><span>Inscriptos en total</span></div>` +
-    cursos.map(c => `<div class="stat"><b>${datos.filter(x=>x.curso===c).length}</b><span>${esc(c)}</span></div>`).join('');
+    ESP.map(e => `<div class="stat"><b>${datos.filter(x=>x.especialidad===e).length}</b><span>${EMO[e]} ${e}</span></div>`).join('');
   pintar();
 }
 function pintar(){
-  const q = $('buscar').value.trim().toLowerCase(), c = $('fcurso').value;
-  const L = datos.filter(x => (!c || x.curso === c) && (!q || (x.nombre+' '+x.apellido).toLowerCase().includes(q)))
-    .sort((a,b) => (a.curso||'').localeCompare(b.curso||'') || a.apellido.localeCompare(b.apellido));
+  const q = $('buscar').value.trim().toLowerCase(), c = $('fcurso').value, es = $('fesp').value;
+  const L = datos.filter(x => (!c || x.curso === c) && (!es || x.especialidad === es) && (!q || (x.nombre+' '+x.apellido).toLowerCase().includes(q)))
+    .sort((a,b) => ordC(a.curso) - ordC(b.curso) || (a.especialidad||'').localeCompare(b.especialidad||'') || a.apellido.localeCompare(b.apellido));
   $('tabla').innerHTML = !L.length ? '<div class="empty">' + (datos.length ? 'No hay resultados.' : 'Todavía no hay inscriptos. ¡Sé el primero! 🙌') + '</div>' :
     '<div class="row h"><span>#</span><span>Nombre y apellido</span><span>Curso</span></div>' +
-    L.map((x,i) => `<div class="row"><span class="num">${i+1}</span><span class="nm">${esc(x.apellido)}, ${esc(x.nombre)}</span><span><span class="badge">${esc(x.curso)}</span></span></div>`).join('');
+    L.map((x,i) => `<div class="row"><span class="num">${i+1}</span><span class="nm">${esc(x.apellido)}, ${esc(x.nombre)}<small>${EMO[x.especialidad]||''} ${esc(x.especialidad||'')}</small></span><span><span class="badge">${esc(x.curso)}</span></span></div>`).join('');
 }
 $('buscar').addEventListener('input', pintar);
 $('fcurso').addEventListener('change', pintar);
+$('fesp').addEventListener('change', pintar);
 setInterval(() => { if (document.body.classList.contains('vlista') && !document.hidden) cargarLista(); }, 30000);
 
 /* Excel */
@@ -393,18 +399,18 @@ $('fexcel').addEventListener('submit', async e => {
   const b = $('bexcel'); b.disabled = true; b.textContent = 'Generando…';
   try {
     let filas;
-    if (DEMO) filas = JSON.parse(localStorage.getItem('demo') || '[]').map(d => [d.nombre,d.apellido,d.dni,d.colegio,d.curso,d.contrato,d.dieta,d.whatsapp,d.fecha]);
+    if (DEMO) filas = JSON.parse(localStorage.getItem('demo') || '[]').map(d => [d.nombre,d.apellido,d.dni,d.colegio,d.curso,d.especialidad,d.contrato,d.dieta,d.whatsapp,d.fecha]);
     else {
       const r = await (await fetch(API + '?accion=excel&clave=' + encodeURIComponent($('clave').value) + '&t=' + Date.now())).json();
       if (!r.ok) throw new Error(r.error || 'Error'); filas = r.filas;
     }
     filas = filas.map(f => f.map((v,i) => {
-      if (i === 2 || i === 5 || i === 7) return v === '' ? '' : Number(String(v).replace(/\D/g,'')) || v;
-      if (i === 8 && v) { const t = new Date(v); return isNaN(t) ? v : t.toLocaleString('es-AR'); }
+      if (i === 2 || i === 6 || i === 8) return v === '' ? '' : Number(String(v).replace(/\D/g,'')) || v;
+      if (i === 9 && v) { const t = new Date(v); return isNaN(t) ? v : t.toLocaleString('es-AR'); }
       return v;
-    })).sort((a,b) => String(a[4]).localeCompare(String(b[4])) || String(a[1]).localeCompare(String(b[1])));
+    })).sort((a,b) => ordC(a[4]) - ordC(b[4]) || String(a[5]).localeCompare(String(b[5])) || String(a[1]).localeCompare(String(b[1])));
     const ws = XLSX.utils.aoa_to_sheet([COLS, ...filas]);
-    ws['!cols'] = [16,16,12,26,10,20,30,16,20].map(w => ({wch:w}));
+    ws['!cols'] = [16,16,12,26,10,18,20,30,16,20].map(w => ({wch:w}));
     const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Hoja1');
     XLSX.writeFile(wb, 'PLANILLA_VILLA_GESELL_PARA_EMITIR_SEGUROS.xlsx');
   } catch (err) { alert('No se pudo descargar: ' + err.message); }

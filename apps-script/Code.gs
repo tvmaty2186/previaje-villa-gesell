@@ -7,7 +7,7 @@
 
 const CLAVE = 'gesell2027';          // <- CAMBIALA: con esta se baja el Excel completo
 const NOMBRE_PLANILLA = 'Previaje Villa Gesell - Inscripciones';
-const COLUMNAS = ['NOMBRE', 'APELLIDO', 'DNI', 'COLEGIO', 'CURSO', 'NUMERO DE CONTRATO',
+const COLUMNAS = ['NOMBRE', 'APELLIDO', 'DNI', 'COLEGIO', 'CURSO', 'ESPECIALIDAD', 'NUMERO DE CONTRATO',
                   '¿Tiene alguna dieta especial?', 'Whatssap', 'FECHA DE CARGA'];
 
 function hoja_() {
@@ -25,7 +25,13 @@ function hoja_() {
     sh.getRange(1, 1, 1, COLUMNAS.length).setValues([COLUMNAS]).setFontWeight('bold');
     sh.setFrozenRows(1);
   }
-  return ss.getSheets()[0];
+  const sh = ss.getSheets()[0];
+  // Si la planilla es de la version vieja, agrega la columna ESPECIALIDAD despues de CURSO
+  if (sh.getRange(1, 6).getValue() !== 'ESPECIALIDAD') {
+    sh.insertColumnAfter(5);
+    sh.getRange(1, 6).setValue('ESPECIALIDAD').setFontWeight('bold');
+  }
+  return sh;
 }
 
 // Ejecutala una vez desde el editor para dar permisos y crear la planilla.
@@ -48,7 +54,7 @@ function json_(obj) {
 
 const limpio_ = (v, max) => String(v == null ? '' : v).replace(/^[=+\-@]+/, '').trim().slice(0, max || 80);
 
-// GET ?accion=lista            -> lista pública: solo nombre, apellido y curso
+// GET ?accion=lista            -> lista publica: nombre, apellido, curso y especialidad
 // GET ?accion=excel&clave=...  -> todos los datos (solo con la clave)
 function doGet(e) {
   const p = (e && e.parameter) || {};
@@ -57,7 +63,7 @@ function doGet(e) {
     if (p.clave !== CLAVE) return json_({ ok: false, error: 'Clave incorrecta' });
     return json_({ ok: true, columnas: COLUMNAS, filas: filas.map(f => f.map(v => v instanceof Date ? v.toISOString() : v)) });
   }
-  const lista = filas.map(f => ({ nombre: f[0], apellido: f[1], curso: f[4] }));
+  const lista = filas.map(f => ({ nombre: f[0], apellido: f[1], curso: f[4], especialidad: f[5] }));
   return json_({ ok: true, total: lista.length, lista });
 }
 
@@ -70,11 +76,11 @@ function doPost(e) {
     if (d.web) return json_({ ok: true }); // trampa anti-bots (campo oculto)
     const dni = String(d.dni || '').replace(/\D/g, '');
     const fila = [
-      limpio_(d.nombre), limpio_(d.apellido), dni, limpio_(d.colegio), limpio_(d.curso, 20),
+      limpio_(d.nombre), limpio_(d.apellido), dni, limpio_(d.colegio), limpio_(d.curso, 20), limpio_(d.especialidad, 30),
       String(d.contrato || '').replace(/\D/g, ''), limpio_(d.dieta, 120),
       String(d.whatsapp || '').replace(/[^\d+]/g, ''), new Date()
     ];
-    if (!fila[0] || !fila[1] || dni.length < 7 || dni.length > 9 || !fila[3] || !fila[4] || !fila[5] || !fila[7]) {
+    if (!fila[0] || !fila[1] || dni.length < 7 || dni.length > 9 || !fila[3] || !fila[4] || !fila[5] || !fila[6] || !fila[8]) {
       return json_({ ok: false, error: 'Faltan datos o el DNI no es válido' });
     }
     const sh = hoja_();
