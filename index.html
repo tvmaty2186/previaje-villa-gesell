@@ -52,6 +52,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--sun),var(--coral)
 .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
 .btn-dark{background:var(--navy);color:#fff}
 .btn[disabled]{opacity:.6;cursor:wait}
+.mute{position:absolute;z-index:4;right:16px;bottom:72px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(11,29,58,.55);color:#fff;font-size:20px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
 .closevid{position:absolute;z-index:3;top:84px;right:20px;display:none}
 .hero.playing .closevid{display:inline-flex}
 
@@ -166,13 +167,14 @@ footer{background:var(--navy);color:#8fa3c7;text-align:center;padding:30px 20px;
   <header class="hero" id="hero">
     <video id="vid" src="video.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
     <button class="btn btn-ghost closevid" onclick="cerrarVideo()">✕ Cerrar video</button>
+    <button class="mute" id="mute" onclick="toggleMute()" aria-label="Silenciar o activar sonido">🔇</button>
     <div class="wrap">
       <span class="pill">🌊 Marzo · 2 días · Grupo Flecha</span>
       <h1>Previaje a<br><em>Villa Gesell</em></h1>
       <p class="lead">Playa, fiestas, boliche exclusivo y la previa de Bariloche con otros colegios. Inscribite en 1 minuto.</p>
       <div class="ctas">
         <a class="btn btn-sun" href="#inscripcion">Quiero inscribirme →</a>
-        <button class="btn btn-ghost" onclick="verVideo()">▶ Ver video con sonido</button>
+        <button class="btn btn-ghost" onclick="verVideo()">▶ Ver video completo</button>
       </div>
     </div>
   </header>
@@ -290,7 +292,7 @@ footer{background:var(--navy);color:#8fa3c7;text-align:center;padding:30px 20px;
 
 <footer>Previaje a Villa Gesell · Grupo Flecha · Hecho con 💙 para las familias</footer>
 
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
 <script>
 const API = (window.APPS_SCRIPT_URL || '').trim();
@@ -311,13 +313,23 @@ function ver(v){
   $('t-lista').classList.toggle('on', v === 'lista');
   history.replaceState(null, '', v === 'lista' ? '#lista' : location.pathname);
   scrollTo(0,0);
-  if (v === 'lista') cargarLista(); else $('vid').play().catch(()=>{});
+  if (v === 'lista') { $('vid').pause(); cargarLista(); } else $('vid').play().catch(()=>{});
 }
 if (location.hash === '#lista') ver('lista');
 
 /* Video */
-function verVideo(){ const v=$('vid'); v.loop=false; v.muted=false; v.controls=true; v.currentTime=0; v.play(); $('hero').classList.add('playing'); }
-function cerrarVideo(){ const v=$('vid'); v.muted=true; v.controls=false; v.loop=true; v.play(); $('hero').classList.remove('playing'); }
+function verVideo(){ const v=$('vid'); v.loop=false; v.muted=false; v.volume=.5; iconoMute(); v.controls=true; v.currentTime=0; v.play(); $('hero').classList.add('playing'); }
+function cerrarVideo(){ const v=$('vid'); v.controls=false; v.loop=true; v.play(); $('hero').classList.remove('playing'); }
+/* Sonido al 50%: los navegadores no dejan arrancar con audio sin un toque, asi que se activa al primer toque en la pagina */
+let silenciadoPorUsuario = false;
+function iconoMute(){ $('mute').textContent = $('vid').muted ? '🔇' : '🔊'; }
+function toggleMute(){ const v=$('vid'); v.muted=!v.muted; v.volume=.5; silenciadoPorUsuario=v.muted; iconoMute(); if (v.paused) v.play(); }
+(function(){ const v=$('vid'); v.volume=.5; v.muted=false;
+  v.play().then(iconoMute).catch(() => { v.muted=true; iconoMute(); v.play().catch(()=>{}); });
+  const activar = e => { if (e && e.target && e.target.id==='mute') return quitar(); if (!silenciadoPorUsuario && v.muted){ v.muted=false; v.volume=.5; v.play().catch(()=>{}); iconoMute(); } quitar(); };
+  const ev=['pointerdown','touchstart','keydown']; const quitar=()=>ev.forEach(n=>removeEventListener(n,activar,true));
+  ev.forEach(n=>addEventListener(n,activar,true));
+})();
 $('vid').addEventListener('ended', cerrarVideo);
 
 /* Formulario */

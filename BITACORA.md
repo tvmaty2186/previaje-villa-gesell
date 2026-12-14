@@ -26,6 +26,7 @@ Landing de inscripción al previaje a Villa Gesell (Grupo Flecha, marzo 2027).
 
 ## Historial
 - 2026-12-13: versión inicial.
+- 2026-12-14: video con audio al 50% (se activa al primer toque, los navegadores no permiten audio automático) y botón 🔇/🔊 en la portada.
 - 2026-12-14: config.js se carga como config.js?v=N; subir N cada vez que cambie la URL para que los celulares no usen la copia vieja (GitHub cachea 10 min).
 - 2026-12-14: agregada ESPECIALIDAD (Electrónica, Electromecánica, Química) y CURSO como selector 4to 1ra a 4to 10ma. Lista pública: nombre, apellido, curso y especialidad. El script agrega solo la columna si la planilla es vieja.
 - 2026-12-14: conectada la Aplicación web de Apps Script (URL en config.js). Código pegado desde el celular: se sacaron los comentarios /** */ porque el editor móvil los rompía.
