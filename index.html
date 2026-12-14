@@ -88,10 +88,11 @@ h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(36px,6vw,56px);l
 .item h3{font-size:16px;color:var(--navy)}
 .item p{font-size:14px;color:var(--muted)}
 
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.chip{background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px}
-.chip:nth-child(3n+2){background:var(--sea)}
-.chip:nth-child(3n){background:var(--coral)}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.chip{background:var(--navy);color:#fff;border-radius:18px;padding:18px 10px;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-weight:700;font-size:14.5px;line-height:1.25}
+.chip i{font-style:normal;font-size:28px;line-height:1}
+.chip:nth-child(4n+2),.chip:nth-child(4n+3){background:var(--sea)}
+@media (max-width:640px){.acts{grid-template-columns:1fr 1fr}}
 
 .dark{background:var(--navy);color:#fff}
 .dark h2{color:#fff}
@@ -218,14 +219,14 @@ footer{background:var(--navy);color:#8fa3c7;text-align:center;padding:30px 20px;
         <div class="item"><div class="e">🛡️</div><div><h3>Seguros</h3><p>Médico, responsabilidad civil, vida y hotel.</p></div></div>
       </div>
       <div class="acts">
-        <span class="chip">🏖️ Fiesta en la playa</span>
-        <span class="chip">🪩 Pueblo Límite exclusivo</span>
-        <span class="chip">🎧 Show con DJ en vivo</span>
-        <span class="chip">💦 Pool Party</span>
-        <span class="chip">⛱️ Parador exclusivo</span>
-        <span class="chip">🏆 FlechaDay entre colegios</span>
-        <span class="chip">🗺️ City tour y Regionales</span>
-        <span class="chip">🏔️ Despedida previa Bariloche</span>
+        <span class="chip"><i>🏖️</i>Fiesta en la playa</span>
+        <span class="chip"><i>🪩</i>Pueblo Límite exclusivo</span>
+        <span class="chip"><i>🎧</i>Show con DJ en vivo</span>
+        <span class="chip"><i>💦</i>Pool Party</span>
+        <span class="chip"><i>⛱️</i>Parador exclusivo</span>
+        <span class="chip"><i>🏆</i>FlechaDay entre colegios</span>
+        <span class="chip"><i>🗺️</i>City tour y Regionales</span>
+        <span class="chip"><i>🏔️</i>Despedida previa Bariloche</span>
       </div>
     </div>
   </section>

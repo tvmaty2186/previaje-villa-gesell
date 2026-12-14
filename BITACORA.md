@@ -26,6 +26,7 @@ Landing de inscripción al previaje a Villa Gesell (Grupo Flecha, marzo 2027).
 
 ## Historial
 - 2026-12-13: versión inicial.
+- 2026-12-14: actividades en grilla simétrica (2 columnas en celular, 4 en compu), en damero azul oscuro/celeste.
 - 2026-12-14: tarjeta destacada "Plazos para inscribirse" al principio (17/12 para pagar en diciembre, 31/12 para empezar en enero al mismo precio).
 - 2026-12-14: número de contrato del grupo 2813010 precargado (se puede cambiar).
 - 2026-12-14: imagen para compartir og.jpg (1200×630), generada con tools/og.py (Pillow + fuentes Anton e Inter de Google Fonts). Etiquetas og: con URL absoluta. Ilustración sin fotos del video (aparecen chicos menores).
