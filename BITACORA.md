@@ -26,6 +26,7 @@ Landing de inscripción al previaje a Villa Gesell (Grupo Flecha, marzo 2027).
 
 ## Historial
 - 2026-12-13: versión inicial.
+- 2026-12-14: botón "Enviar inscripción" a todo el ancho y debajo botón celeste "Quiénes van" que abre esa pestaña.
 - 2026-12-14: portada simplificada: video de fondo con audio, texto y botón "Inscribirme aquí"; se sacaron "Ver video completo" y "Cerrar video". Queda el botón 🔇/🔊.
 - 2026-12-14: el audio se activa con "click" (no con touchstart/scroll, que en Android pausaba el video); si el navegador lo frena, vuelve a silencio y sigue. Tocar el video lo reanuda.
 - 2026-12-14: video con audio al 50% (se activa al primer toque, los navegadores no permiten audio automático) y botón 🔇/🔊 en la portada.

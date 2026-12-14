@@ -49,6 +49,8 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--sun),var(--coral)
 .btn-sun{background:linear-gradient(90deg,var(--sun),var(--coral));color:#fff;box-shadow:0 10px 30px rgba(255,93,115,.4)}
 .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
 .btn-dark{background:var(--navy);color:#fff}
+.btn-block{display:flex;width:100%;margin-top:14px;padding:18px 26px;font-size:17px}
+.btn-sea{background:linear-gradient(90deg,var(--sea),#2f7de1);color:#fff;box-shadow:0 10px 30px rgba(31,182,201,.35)}
 .btn[disabled]{opacity:.6;cursor:wait}
 .mute{position:absolute;z-index:4;right:16px;bottom:72px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(11,29,58,.55);color:#fff;font-size:20px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
 /* SECTIONS */
@@ -252,8 +254,9 @@ footer{background:var(--navy);color:#8fa3c7;text-align:center;padding:30px 20px;
         </div>
         <div class="formfoot">
           <small>Los datos (DNI y WhatsApp) solo los ve la persona que organiza, para emitir los seguros. En la lista pública aparecen nombre, apellido, curso y especialidad.</small>
-          <button class="btn btn-sun" id="enviar" type="submit">Enviar inscripción</button>
         </div>
+        <button class="btn btn-sun btn-block" id="enviar" type="submit">Enviar inscripción</button>
+        <button class="btn btn-sea btn-block" type="button" onclick="ver('lista')">👥 Quiénes van</button>
         <div class="msg" id="msg"></div>
       </form>
     </div>
@@ -285,7 +288,7 @@ footer{background:var(--navy);color:#8fa3c7;text-align:center;padding:30px 20px;
 
 <footer>Previaje a Villa Gesell · Grupo Flecha · Hecho con 💙 para las familias</footer>
 
-<script src="config.js?v=6"></script>
+<script src="config.js?v=7"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
 <script>
 const API = (window.APPS_SCRIPT_URL || '').trim();
