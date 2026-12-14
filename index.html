@@ -242,7 +242,7 @@ footer{background:var(--navy);color:#8fa3c7;text-align:center;padding:30px 20px;
           <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="given-name" required></div>
           <div><label for="apellido">Apellido</label><input id="apellido" name="apellido" autocomplete="family-name" required></div>
           <div><label for="dni">DNI</label><input id="dni" name="dni" inputmode="numeric" placeholder="Sin puntos" required><div class="hint">Del pasajero, solo números.</div></div>
-          <div><label for="contrato">Número de contrato</label><input id="contrato" name="contrato" inputmode="numeric" required><div class="hint">Figura en la chequera del viaje.</div></div>
+          <div><label for="contrato">Número de contrato</label><input id="contrato" name="contrato" inputmode="numeric" value="2813010" required><div class="hint">Ya viene cargado el del grupo (2813010). Cambialo solo si tu chequera dice otro.</div></div>
           <div><label for="colegio">Colegio</label><input id="colegio" name="colegio" required></div>
           <div><label for="curso">Curso</label><select id="curso" name="curso" required><option value="">Elegí el curso</option><option>4to 1ra</option><option>4to 2da</option><option>4to 3ra</option><option>4to 4ta</option><option>4to 5ta</option><option>4to 6ta</option><option>4to 7ma</option><option>4to 8va</option><option>4to 9na</option><option>4to 10ma</option></select></div>
           <div class="full"><label>Especialidad</label>
@@ -391,7 +391,7 @@ $('form').addEventListener('submit', async e => {
     if (!r.ok) throw new Error(r.error || 'Error');
     msg(`🎉 ¡Listo, ${d.nombre}! ${r.actualizado ? 'Actualizamos tu inscripción.' : 'Ya estás inscripto/a en el previaje.'} <a href="#" onclick="ver('lista');return false">Ver quiénes van →</a>`, true);
     localStorage.setItem('ultColegio', d.colegio);
-    f.reset(); $('dieta').style.display='none'; f.colegio.value = d.colegio;
+    f.reset(); $('dieta').style.display='none'; f.colegio.value = d.colegio; f.contrato.value = '2813010';
   } catch (err) {
     msg('No se pudo enviar (' + err.message + '). Probá de nuevo en un rato.', false);
   } finally { b.disabled = false; b.textContent = 'Enviar inscripción'; }
