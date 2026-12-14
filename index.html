@@ -167,7 +167,7 @@ footer{background:var(--navy);color:#8fa3c7;text-align:center;padding:30px 20px;
   <header class="hero" id="hero">
     <video id="vid" src="video.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
     <button class="btn btn-ghost closevid" onclick="cerrarVideo()">✕ Cerrar video</button>
-    <button class="mute" id="mute" onclick="toggleMute()" aria-label="Silenciar o activar sonido">🔇</button>
+    <button class="mute" id="mute" aria-label="Silenciar o activar sonido">🔇</button>
     <div class="wrap">
       <span class="pill">🌊 Marzo · 2 días · Grupo Flecha</span>
       <h1>Previaje a<br><em>Villa Gesell</em></h1>
@@ -292,7 +292,7 @@ footer{background:var(--navy);color:#8fa3c7;text-align:center;padding:30px 20px;
 
 <footer>Previaje a Villa Gesell · Grupo Flecha · Hecho con 💙 para las familias</footer>
 
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
 <script>
 const API = (window.APPS_SCRIPT_URL || '').trim();
@@ -313,22 +313,39 @@ function ver(v){
   $('t-lista').classList.toggle('on', v === 'lista');
   history.replaceState(null, '', v === 'lista' ? '#lista' : location.pathname);
   scrollTo(0,0);
-  if (v === 'lista') { $('vid').pause(); cargarLista(); } else $('vid').play().catch(()=>{});
+  if (v === 'lista') { $('vid').pause(); cargarLista(); } else reproducir();
 }
 if (location.hash === '#lista') ver('lista');
 
 /* Video */
 function verVideo(){ const v=$('vid'); v.loop=false; v.muted=false; v.volume=.5; iconoMute(); v.controls=true; v.currentTime=0; v.play(); $('hero').classList.add('playing'); }
-function cerrarVideo(){ const v=$('vid'); v.controls=false; v.loop=true; v.play(); $('hero').classList.remove('playing'); }
-/* Sonido al 50%: los navegadores no dejan arrancar con audio sin un toque, asi que se activa al primer toque en la pagina */
+function cerrarVideo(){ const v=$('vid'); v.controls=false; v.loop=true; reproducir(); $('hero').classList.remove('playing'); }
+/* Sonido al 50%. Los navegadores solo dejan activar el audio con un toque real (no con el scroll).
+   Si igual frenan el video al activar el sonido, vuelve a silencio y sigue reproduciendo. */
 let silenciadoPorUsuario = false;
 function iconoMute(){ $('mute').textContent = $('vid').muted ? '🔇' : '🔊'; }
-function toggleMute(){ const v=$('vid'); v.muted=!v.muted; v.volume=.5; silenciadoPorUsuario=v.muted; iconoMute(); if (v.paused) v.play(); }
-(function(){ const v=$('vid'); v.volume=.5; v.muted=false;
-  v.play().then(iconoMute).catch(() => { v.muted=true; iconoMute(); v.play().catch(()=>{}); });
-  const activar = e => { if (e && e.target && e.target.id==='mute') return quitar(); if (!silenciadoPorUsuario && v.muted){ v.muted=false; v.volume=.5; v.play().catch(()=>{}); iconoMute(); } quitar(); };
-  const ev=['pointerdown','touchstart','keydown']; const quitar=()=>ev.forEach(n=>removeEventListener(n,activar,true));
-  ev.forEach(n=>addEventListener(n,activar,true));
+function reproducir(){
+  const v = $('vid');
+  v.play().catch(() => { v.muted = true; iconoMute(); v.play().catch(()=>{}); });
+  setTimeout(() => { if (v.paused && !v.ended && !document.body.classList.contains('vlista')) { v.muted = true; iconoMute(); v.play().catch(()=>{}); } }, 400);
+}
+function conSonido(){ const v=$('vid'); v.volume=.5; v.muted=false; iconoMute(); reproducir(); }
+function toggleMute(e){ if (e) e.stopPropagation(); const v=$('vid'); silenciadoPorUsuario = !v.muted; if (v.muted) conSonido(); else { v.muted=true; iconoMute(); reproducir(); } }
+$('mute').onclick = toggleMute;
+$('mute').removeAttribute('onclick');
+(function(){
+  const v=$('vid'); v.volume=.5; v.muted=true; iconoMute(); reproducir();
+  // "click" no se dispara al scrollear: solo con un toque real
+  const activar = e => {
+    if (e.target.closest && e.target.closest('#mute')) return quitar();
+    if (!silenciadoPorUsuario && v.muted && !document.body.classList.contains('vlista')) conSonido();
+    quitar();
+  };
+  const quitar = () => { removeEventListener('click', activar, true); removeEventListener('keydown', activar, true); };
+  addEventListener('click', activar, true); addEventListener('keydown', activar, true);
+  // Si por cualquier motivo queda en pausa en la portada, tocar el video lo reanuda
+  v.addEventListener('click', () => { if (v.paused) reproducir(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.body.classList.contains('vlista')) reproducir(); });
 })();
 $('vid').addEventListener('ended', cerrarVideo);
 
