@@ -26,3 +26,4 @@ Landing de inscripción al previaje a Villa Gesell (Grupo Flecha, marzo 2027).
 
 ## Historial
 - 2026-12-13: versión inicial.
+- 2026-12-14: conectada la Aplicación web de Apps Script (URL en config.js). Código pegado desde el celular: se sacaron los comentarios /** */ porque el editor móvil los rompía.
