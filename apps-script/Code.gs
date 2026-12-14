@@ -1,13 +1,9 @@
-/**
- * Previaje Villa Gesell — backend en Google Apps Script.
- * Guarda las inscripciones en una Google Sheet de tu Drive.
- *
- * 1) Cambiá la CLAVE de organizador acá abajo.
- * 2) Implementar > Nueva implementación > Aplicación web
- *    - Ejecutar como: Yo
- *    - Quién tiene acceso: Cualquier usuario
- * 3) Copiá la URL que termina en /exec y pegala en config.js de la página.
- */
+// Previaje Villa Gesell - backend en Google Apps Script.
+// 1) Cambia la CLAVE de abajo.
+// 2) Ejecuta crearPlanilla una vez para dar permisos.
+// 3) Implementar > Nueva implementacion > Aplicacion web
+//    Ejecutar como: Yo. Acceso: Cualquier usuario.
+// 4) Copia la URL que termina en /exec.
 
 const CLAVE = 'gesell2027';          // <- CAMBIALA: con esta se baja el Excel completo
 const NOMBRE_PLANILLA = 'Previaje Villa Gesell - Inscripciones';
@@ -32,7 +28,7 @@ function hoja_() {
   return ss.getSheets()[0];
 }
 
-/** Ejecutala una vez desde el editor para crear la planilla y ver su link en el registro. */
+// Ejecutala una vez desde el editor para dar permisos y crear la planilla.
 function crearPlanilla() {
   const sh = hoja_();
   Logger.log('Planilla: ' + sh.getParent().getUrl());
