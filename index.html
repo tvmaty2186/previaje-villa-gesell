@@ -74,6 +74,13 @@ h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(36px,6vw,56px);l
 .fact .ico{font-size:28px}
 .fact b{display:block;font-size:22px;color:var(--navy);margin:6px 0 2px}
 .fact small{color:var(--muted);font-size:14px}
+.plazo{grid-column:1/-1;border:2px solid var(--sun);background:linear-gradient(135deg,#fff,#fff6e0)}
+.ptit{font-weight:800;color:var(--coral);text-transform:uppercase;letter-spacing:1.5px;font-size:13px;margin-bottom:10px}
+.prow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:10px 0;border-top:1px dashed #f1d9a6}
+.prow:first-of-type{border-top:0}
+.prow b{margin:0;font-size:21px;color:var(--navy);flex:none}
+.prow span{color:#334155;font-size:16px}
+.prow strong{color:var(--navy)}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:34px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;gap:14px;align-items:flex-start}
@@ -186,9 +193,13 @@ footer{background:var(--navy);color:#8fa3c7;text-align:center;padding:30px 20px;
 
   <div class="wrap">
     <div class="facts">
+      <div class="fact plazo">
+        <div class="ptit">⏰ Plazos para inscribirse</div>
+        <div class="prow"><b>Hasta el jueves 17/12</b><span>si querés pagar la 1ª cuota en <strong>diciembre</strong>.</span></div>
+        <div class="prow"><b>Hasta el 31/12</b><span>si querés empezar a pagar en <strong>enero</strong>, al <strong>mismo precio</strong>.</span></div>
+      </div>
       <div class="fact"><div class="ico">📅</div><b>Marzo</b><small>El día exacto se confirma más cerca</small></div>
       <div class="fact"><div class="ico">💳</div><b>3 × $107.000</b><small>Seguros: dic, ene y feb · del 1 al 30</small></div>
-      <div class="fact"><div class="ico">⏰</div><b>Jueves 17/12</b><small>Para pagar la 1ª cuota en diciembre</small></div>
       <div class="fact"><div class="ico">✅</div><b>Opcional</b><small>Requisito: cuotas de la chequera al día</small></div>
     </div>
   </div>
